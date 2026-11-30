@@ -26,7 +26,7 @@ hl.bind("SUPER + X", hl.dsp.exec_cmd(power_menu))
 
 --Window management
 hl.bind("SUPER + Q", hl.dsp.window.close())
-hl.bind("SUPER + A", hl.dsp.window.fullscreen({ mode = "maximized" }, { action = "toggle" }))
+hl.bind("SUPER + A", hl.dsp.window.fullscreen({ mode = "maximized" }))
 hl.bind("SUPER + S", hl.dsp.window.swap({ next = "" }))
 hl.bind("SUPER + SHIFT + S", hl.dsp.window.move({ monitor = "+1" }))
 -- show desktop
@@ -45,7 +45,7 @@ hl.bind("SUPER + P", hl.dsp.window.pseudo())
 hl.bind("SUPER + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
 --reload waybar
-hl.bind("SUPER + R", hl.dsp.exec_cmd("~/.config/waybar/launch.sh"))
+-- hl.bind("SUPER + R", hl.dsp.exec_cmd("~/.config/waybar/launch.sh"))
 -- hl.bind("SUPER + R", hl.dsp.exec_cmd("dunstctl reload"))
 
 -- screenshot
@@ -56,6 +56,8 @@ hl.bind("SHIFT + Print", hl.dsp.exec_cmd('grim -g "$(slurp)" $HOME/Pictures/Scre
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(switcher))
 hl.bind("SUPER + T", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + E", hl.dsp.exec_cmd(explorer))
+hl.bind("SUPER + Y", hl.dsp.exec_cmd(terminal .. " yazi"))
+
 
 -- Move window to next/prev workspace
 hl.bind("SUPER + SHIFT + left", hl.dsp.window.move({ workspace = "-1" }))
@@ -63,6 +65,9 @@ hl.bind("SUPER + SHIFT + right", hl.dsp.window.move({ workspace = "+1" }))
 -- Move window silently
 hl.bind("SUPER + ALT + left", hl.dsp.window.move({ workspace = "-1", follow = false }))
 hl.bind("SUPER + ALT + right", hl.dsp.window.move({ workspace = "+1", follow = false }))
+-- swap windows with neighbor
+
+-- pull windows from neighbor
 
 -- Switch workspaces with SUPER + [0-9]
 -- Move active window to a workspace with SUPER + SHIFT + [0-9]
@@ -77,6 +82,10 @@ end
 hl.bind("SUPER + Z", hl.dsp.workspace.toggle_special("scratchpad"))
 hl.bind("SUPER + SHIFT + Z", hl.dsp.window.move({ workspace = "special:scratchpad" }))
 hl.bind("SUPER + ALT + Z", hl.dsp.window.move({ workspace = "special:scratchpad", follow = false }))
+
+-- special btop
+hl.bind("SUPER + B", hl.dsp.workspace.toggle_special("btop"))
+hl.bind("SUPER + SHIFT + B", hl.dsp.window.move({ workspace = "special:btop" }))
 
 -- Cycle workspaces with SUPER + arrow
 hl.bind("SUPER + left", hl.dsp.focus({ workspace = "-1" }))
