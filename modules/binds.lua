@@ -29,6 +29,7 @@ hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + A", hl.dsp.window.fullscreen({ mode = "maximized" }))
 hl.bind("SUPER + S", hl.dsp.window.swap({ next = "" }))
 hl.bind("SUPER + SHIFT + S", hl.dsp.window.move({ monitor = "+1" }))
+hl.bind("SUPER + ALT + S", hl.dsp.window.move({ monitor = "+1", follow = false }))
 -- show desktop
 hl.bind("SUPER + D", function()
     local wk = tostring(hl.get_active_workspace().name)
@@ -45,7 +46,7 @@ hl.bind("SUPER + P", hl.dsp.window.pseudo())
 hl.bind("SUPER + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
 --reload waybar
-hl.bind("SUPER + R", hl.dsp.exec_cmd("~/.config/waybar/launch.sh"))
+-- hl.bind("SUPER + R", hl.dsp.exec_cmd("~/.config/waybar/launch.sh"))
 -- hl.bind("SUPER + R", hl.dsp.exec_cmd("dunstctl reload"))
 
 -- screenshot
@@ -56,6 +57,7 @@ hl.bind("SHIFT + Print", hl.dsp.exec_cmd('grim -g "$(slurp)" $HOME/Pictures/Scre
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(switcher))
 hl.bind("SUPER + T", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + E", hl.dsp.exec_cmd(explorer))
+hl.bind("SUPER + Y", hl.dsp.exec_cmd(terminal .. " yazi"))
 
 -- Move window to next/prev workspace
 hl.bind("SUPER + SHIFT + left", hl.dsp.window.move({ workspace = "-1" }))
@@ -63,6 +65,9 @@ hl.bind("SUPER + SHIFT + right", hl.dsp.window.move({ workspace = "+1" }))
 -- Move window silently
 hl.bind("SUPER + ALT + left", hl.dsp.window.move({ workspace = "-1", follow = false }))
 hl.bind("SUPER + ALT + right", hl.dsp.window.move({ workspace = "+1", follow = false }))
+-- swap windows with neighbor
+
+-- pull windows from neighbor
 
 -- Switch workspaces with SUPER + [0-9]
 -- Move active window to a workspace with SUPER + SHIFT + [0-9]
@@ -81,18 +86,21 @@ hl.bind("SUPER + W", hl.dsp.focus({ monitor = "+1"}))
 hl.bind("SUPER + Z", hl.dsp.workspace.toggle_special("scratchpad"))
 hl.bind("SUPER + SHIFT + Z", hl.dsp.window.move({ workspace = "special:scratchpad" }))
 hl.bind("SUPER + ALT + Z", hl.dsp.window.move({ workspace = "special:scratchpad", follow = false }))
+-- special btop
+hl.bind("SUPER + B", hl.dsp.workspace.toggle_special("btop"))
+hl.bind("SUPER + SHIFT + B", hl.dsp.window.move({ workspace = "special:btop" }))
 
 -- Cycle workspaces with SUPER + arrow
 hl.bind("SUPER + left", hl.dsp.focus({ workspace = "-1" }))
 hl.bind("SUPER + right", hl.dsp.focus({ workspace = "+1" }))
 
 -- Scroll through workspaces with SUPER + mouse fwd/bac
-hl.bind("SUPER + mouse:277", hl.dsp.focus({ workspace = "+1" }))
-hl.bind("SUPER + mouse:275", hl.dsp.focus({ workspace = "-1" }))
+-- hl.bind("SUPER + mouse:277", hl.dsp.focus({ workspace = "+1" }))
+-- hl.bind("SUPER + mouse:275", hl.dsp.focus({ workspace = "-1" }))
 
--- Scroll through workspaces with front mouse + scrollwheel
--- hl.bind("mouse:276 + mouse_up", hl.dsp.focus({ workspace = "-1" }))
--- hl.bind("mouse:276 + mouse_down", hl.dsp.focus({ workspace = "+1" }))
+-- Scroll through workspaces with SUPER + home/end
+hl.bind("SUPER + HOME", hl.dsp.focus({ workspace = "+1" }))
+hl.bind("SUPER + END", hl.dsp.focus({ workspace = "-1" }))
 
 -- Scroll workspaces with SUPER + mouse wheel
 -- hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "-1", repeating = true }))
